@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remise à niveau en mathématiques</title>
+<meta name="claude:search" content="Test de positionnement en mathématiques en six paliers, du primaire au doctorat, suivi d'un parcours de remise à niveau. On répond à des questions à choix multiples avec correction expliquée, puis on obtient son niveau acquis, un diagnostic par domaine et un programme d'étude avec ressources gratuites. Style papier quadrillé noir et rouge, escalier de niveaux. Aussi : diagnostic, évaluation de niveau, placement test, révision maths.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=STIX+Two+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--grid:light-dark(#e9edf3,#1b1d22);--mute:light-dark(#5d6168,#a3a7ad);--red:#e4002b;--panel:light-dark(#fff,#16171a);--line:light-dark(#111,#d9d9d9);--ok:light-dark(#111,#f1f1f1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px);margin-bottom:18px}
+h3{margin:0 0 6px;font-size:19px}
+p{margin:0 0 12px;max-width:68ch}
+.m{font-family:"STIX Two Text",Cambria,serif;font-size:1.08em}
+header.band{border-top:8px solid var(--ink);padding-bottom:12px}
+.lead{color:var(--mute);margin-top:12px;font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+/* escalier */
+.stairs{display:flex;flex-direction:column-reverse;gap:6px;height:100%;min-height:360px}
+.st{flex:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;column-gap:10px;padding:8px 14px;min-height:52px;border:2px solid var(--line);background:var(--panel);font-size:13px;line-height:1.2;position:relative;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.st b{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.st span{color:var(--mute);font-size:13px}
+.st i{font-style:normal;font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(20px,2.6vw,28px);grid-row:1/3;grid-column:2;align-self:center}
+.st.pass{background:var(--ink);color:var(--bg)}.st.pass span{color:inherit;opacity:.75}
+.st.fail{border-color:var(--red);color:var(--red)}.st.fail span{color:var(--red)}
+.st.now{outline:4px solid var(--red);outline-offset:2px}
+.st:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.legend{font-size:13px;color:var(--mute);margin-top:10px}
+/* carte question */
+.card{background:var(--panel);border:2px solid var(--line);padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;min-height:420px}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute);margin-bottom:10px}
+.meta strong{color:var(--red);font-weight:600}
+.prog{height:6px;background:var(--grid);margin-bottom:18px}.prog div{height:100%;background:var(--red);transition:width .3s}
+.q{font-size:clamp(19px,2.2vw,23px);line-height:1.35;margin-bottom:18px;font-weight:600}
+.opts{display:grid;gap:10px}
+button{font:inherit;color:inherit}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border:2px solid var(--line);background:var(--bg);cursor:pointer;display:flex;gap:12px;align-items:center}
+.opt:hover:not(:disabled){border-color:var(--red)}
+.opt:focus-visible,.btn:focus-visible,.ghost:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.opt em{font-style:normal;font-weight:600;width:24px;flex:none}
+.opt.good{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opt.bad{border-color:var(--red);color:var(--red)}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:12px 14px;border-left:4px solid var(--red);background:light-dark(#fff3f5,#25141a)}
+.fb.ok{border-left-color:var(--ink);background:light-dark(#f2f4f7,#1d1f24)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:18px;align-items:center}
+.btn{min-height:46px;padding:10px 20px;background:var(--red);color:#fff;border:0;font-weight:600;cursor:pointer}
+.ghost{min-height:46px;padding:10px 16px;background:transparent;border:2px solid var(--line);cursor:pointer}
+select{font:inherit;font-size:16px;min-height:46px;padding:8px 10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.verdict{font-size:clamp(26px,3.6vw,40px);font-family:Archivo;font-stretch:112%;font-weight:800;line-height:1.05;margin:4px 0 12px}
+.verdict span{color:var(--red)}
+.bars{display:grid;gap:8px;margin:8px 0 6px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar .t{height:14px;background:var(--grid)}.bar .t div{height:100%;background:var(--ink)}
+.bar .t div.low{background:var(--red)}
+.bar b{text-align:right;font-weight:600}
+/* parcours */
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:2px solid var(--line);padding:8px 12px;min-height:44px;display:flex;align-items:center;background:var(--panel)}
+.scroll a.tgt{border-color:var(--red);color:var(--red)}
+.plan{display:grid;gap:0;border-top:6px solid var(--ink)}
+.lv{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:clamp(16px,2.5vw,32px);padding:22px 0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 92%,transparent)}
+@media(max-width:820px){.lv{grid-template-columns:minmax(0,1fr)}}
+.lv .num{font-family:Archivo;font-stretch:112%;font-weight:800;font-size:clamp(30px,4vw,46px);line-height:1}
+.lv.tgt .num,.lv.tgt h3{color:var(--red)}
+.lv.done{opacity:.55}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border:1.5px solid currentColor;margin-top:8px}
+.lv ul{margin:0;padding-left:18px}.lv li{margin-bottom:4px}
+.lv a{color:var(--ink);text-decoration-color:var(--red);text-underline-offset:3px}
+.small{font-size:13px;color:var(--mute)}
+footer.band{border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Remise à niveau en mathématiques, du primaire au doctorat</h1>
+<p class="lead">Six paliers de cinq questions. Quatre bonnes réponses sur cinq valident un palier et ouvrent le suivant ; à la fin, vous obtenez votre niveau acquis et le parcours à suivre à partir de là.</p>
+</div></header>
+
+<section class="band" style="padding-top:8px"><div class="wrap top">
+<div style="display:flex;flex-direction:column">
+<div class="stairs" id="stairs" style="flex:1"></div>
+<p class="legend">Noir : palier validé · rouge : à retravailler · cadre rouge : palier en cours. Touchez une marche pour voir son programme.</p>
+</div>
+<div class="card" id="card"></div>
+</div></section>
+
+<section class="band" id="parcours"><div class="wrap">
+<h2 id="ptitle">Le parcours complet, palier par palier</h2>
+<p id="pintro" class="lead" style="margin-top:-6px;margin-bottom:18px">Chapitres essentiels et ressources gratuites pour chaque niveau. Une fois le test passé, votre point de départ est signalé en rouge.</p>
+<nav class="scroll" id="nav"></nav>
+<div class="plan" id="plan"></div>
+<p class="small" style="margin-top:14px">Les durées sont des estimations à raison d'environ 5 heures de travail par semaine ; elles varient beaucoup selon vos acquis.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h3>Méthode conseillée</h3>
+<p>Travaillez chaque chapitre en trois temps : lire le cours, refaire les exemples sans regarder, puis faire des exercices corrigés. Repassez le test du palier à la fin de chaque niveau : quatre sur cinq sans hésiter signifie que vous pouvez monter.</p>
+</div></footer>
+
+<script>
+{
+const L=[
+{n:'Primaire',s:'CM1 – CM2',h:'4 à 6 semaines',
+q:[
+{t:'Combien font les <span class="m">3/4</span> de 20 ?',o:['12','15','16','5'],a:1,d:'Nombres et calcul',e:'20 ÷ 4 = 5, puis 5 × 3 = 15.'},
+{t:'Calculez <span class="m">25 × 12</span>.',o:['250','275','300','320'],a:2,d:'Nombres et calcul',e:'25 × 12 = 25 × 4 × 3 = 100 × 3 = 300.'},
+{t:'Un rectangle mesure 6 cm sur 4 cm. Quelle est son aire ?',o:['20 cm²','10 cm²','48 cm²','24 cm²'],a:3,d:'Géométrie',e:'Aire = longueur × largeur = 6 × 4 = 24 cm². (20 cm est le périmètre.)'},
+{t:'Calculez <span class="m">2,5 + 0,75</span>.',o:['3,25','2,80','3,5','3,0'],a:0,d:'Nombres et calcul',e:'On aligne les virgules : 2,50 + 0,75 = 3,25.'},
+{t:'Un article à 40 € est soldé de 10 %. Quel est son nouveau prix ?',o:['30 €','36 €','39 €','4 €'],a:1,d:'Proportionnalité',e:'10 % de 40 € = 4 €, donc 40 − 4 = 36 €.'}]},
+{n:'Collège',s:'6e – 3e',h:'8 à 10 semaines',
+q:[
+{t:'Résolvez <span class="m">3x − 5 = 10</span>.',o:['x = 5','x = 15/3 + 5','x = 5/3','x = 3'],a:0,d:'Algèbre',e:'3x = 15, donc x = 5.'},
+{t:'Développez <span class="m">(x + 3)²</span>.',o:['x² + 9','x² + 3x + 9','x² + 6x + 9','2x + 6'],a:2,d:'Algèbre',e:'Identité remarquable : (a + b)² = a² + 2ab + b², soit x² + 6x + 9.'},
+{t:'Un triangle rectangle a des côtés de l’angle droit de 6 et 8. Que mesure l’hypoténuse ?',o:['14','10','12','√14'],a:1,d:'Géométrie',e:'Pythagore : 6² + 8² = 36 + 64 = 100, et √100 = 10.'},
+{t:'Que vaut <span class="m">2³ × 2⁴</span> ?',o:['2¹²','4⁷','64','128'],a:3,d:'Nombres et calcul',e:'On additionne les exposants : 2⁷ = 128.'},
+{t:'On lance un dé équilibré à six faces. Probabilité d’obtenir un nombre pair ?',o:['1/2','1/3','1/6','2/3'],a:0,d:'Probabilités',e:'Trois issues favorables (2, 4, 6) sur six : 3/6 = 1/2.'}]},
+{n:'Lycée',s:'Seconde – Terminale',h:'10 à 14 semaines',
+q:[
+{t:'Dérivée de <span class="m">f(x) = x² eˣ</span> ?',o:['2x eˣ','(x² + 2x) eˣ','x² eˣ','(2x + 1) eˣ'],a:1,d:'Analyse',e:'(uv)′ = u′v + uv′ = 2x eˣ + x² eˣ = (x² + 2x) eˣ.'},
+{t:'Calculez <span class="m">∫₀¹ 2x dx</span>.',o:['2','1/2','1','0'],a:2,d:'Analyse',e:'Une primitive est x², donc 1² − 0² = 1.'},
+{t:'Que vaut <span class="m">lim (1 + 1/n)ⁿ</span> quand n → +∞ ?',o:['1','+∞','2','e'],a:3,d:'Analyse',e:'C’est une définition classique du nombre e ≈ 2,718. La forme « 1^∞ » est indéterminée.'},
+{t:'Suite géométrique : <span class="m">u₀ = 3</span>, raison 2. Que vaut <span class="m">u₅</span> ?',o:['96','48','13','192'],a:0,d:'Suites',e:'uₙ = u₀ × qⁿ = 3 × 2⁵ = 3 × 32 = 96.'},
+{t:'Module du nombre complexe <span class="m">3 + 4i</span> ?',o:['7','5','√7','25'],a:1,d:'Algèbre',e:'|a + bi| = √(a² + b²) = √(9 + 16) = 5.'}]},
+{n:'Licence',s:'L1 – L3',h:'6 à 9 mois',
+q:[
+{t:'Déterminant de la matrice <span class="m">[[2, 1], [3, 4]]</span> ?',o:['11','5','−5','8'],a:1,d:'Algèbre linéaire',e:'ad − bc = 2 × 4 − 1 × 3 = 5.'},
+{t:'Valeurs propres de <span class="m">[[2, 1], [1, 2]]</span> ?',o:['2 et 2','0 et 4','1 et 3','−1 et 1'],a:2,d:'Algèbre linéaire',e:'Polynôme caractéristique (2 − λ)² − 1 = 0, d’où λ = 1 ou λ = 3.'},
+{t:'Rayon de convergence de la série entière <span class="m">Σ xⁿ / n!</span> ?',o:['1','0','e','+∞'],a:3,d:'Analyse',e:'C’est la série de eˣ ; par le critère de d’Alembert le rapport tend vers 0, donc R = +∞.'},
+{t:'Que vaut <span class="m">Σ 1/n²</span> pour n ≥ 1 ?',o:['π²/6','+∞','π/4','e − 1'],a:0,d:'Analyse',e:'Problème de Bâle, résolu par Euler : la somme vaut π²/6 ≈ 1,645.'},
+{t:'Un groupe d’ordre 7 est…',o:['isomorphe à S₃','nécessairement cyclique','parfois non abélien','sans élément d’ordre 7'],a:1,d:'Algèbre',e:'7 est premier ; par Lagrange tout élément non neutre est d’ordre 7 et engendre le groupe, qui est donc cyclique.'}]},
+{n:'Master',s:'M1 – M2, agrégation',h:'9 à 12 mois',
+q:[
+{t:'Le théorème de convergence dominée permet…',o:['de dériver toute série terme à terme','d’intervertir limite et intégrale si |fₙ| ≤ g avec g intégrable et fₙ → f p.p.','de prouver qu’une fonction continue est intégrable','d’échanger deux intégrales sans hypothèse'],a:1,d:'Intégration',e:'Lebesgue : sous domination par une fonction intégrable et convergence presque partout, ∫fₙ → ∫f.'},
+{t:'Résidu de <span class="m">1/(z² + 1)</span> en <span class="m">z = i</span> ?',o:['i/2','1','−i/2','2i'],a:2,d:'Analyse complexe',e:'Pôle simple : 1/(2z) en z = i donne 1/(2i) = −i/2.'},
+{t:'Dans un espace de Hilbert, toute forme linéaire continue s’écrit <span class="m">x ↦ ⟨x, y⟩</span>. C’est le théorème de…',o:['Hahn–Banach','Baire','Banach–Steinhaus','Riesz (représentation)'],a:3,d:'Analyse fonctionnelle',e:'Théorème de représentation de Riesz (ou Riesz–Fréchet).'},
+{t:'Fonction caractéristique de la loi normale <span class="m">𝒩(0, 1)</span> ?',o:['e^(−t²/2)','e^(it)','1/(1 + t²)','e^(−|t|)'],a:0,d:'Probabilités',e:'φ(t) = E[e^(itX)] = e^(−t²/2). (1/(1 + t²) est celle de la loi de Laplace, e^(−|t|) celle de Cauchy.)'},
+{t:'Groupe de Galois de <span class="m">x² − 2</span> sur ℚ ?',o:['trivial','ℤ/2ℤ','S₃','ℤ/4ℤ'],a:1,d:'Algèbre',e:'Le corps de décomposition est ℚ(√2), de degré 2 ; le groupe est ℤ/2ℤ (√2 ↦ −√2).'}]},
+{n:'Doctorat',s:'Niveau recherche',h:'1 à 2 ans, en spécialité',
+q:[
+{t:'Groupe fondamental du tore <span class="m">T² = S¹ × S¹</span> ?',o:['ℤ','ℤ/2ℤ','ℤ²','le groupe libre à deux générateurs'],a:2,d:'Topologie',e:'π₁ d’un produit est le produit des π₁ : ℤ × ℤ. (Le groupe libre à deux générateurs est celui du bouquet de deux cercles.)'},
+{t:'Hypothèses du lemme de Lax–Milgram sur un Hilbert H ?',o:['forme bilinéaire symétrique seulement','forme bilinéaire continue et coercive, forme linéaire continue','opérateur compact','forme bilinéaire positive'],a:1,d:'EDP',e:'a continue et coercive, ℓ continue : il existe un unique u avec a(u, v) = ℓ(v) pour tout v. La symétrie n’est pas requise.'},
+{t:'Cohomologie de de Rham <span class="m">H¹(S¹)</span> ?',o:['0','ℝ²','ℤ','ℝ'],a:3,d:'Géométrie différentielle',e:'La forme dθ est fermée non exacte et engendre H¹(S¹) ≅ ℝ.'},
+{t:'Pour Ω ⊂ ℝⁿ ouvert borné, l’injection <span class="m">H¹₀(Ω) ↪ L²(Ω)</span> est…',o:['compacte (Rellich–Kondrachov)','non continue','une isométrie surjective','continue mais jamais compacte'],a:0,d:'EDP',e:'Théorème de Rellich–Kondrachov ; c’est ce qui donne un spectre discret au laplacien de Dirichlet.'},
+{t:'Les trajectoires du mouvement brownien sont presque sûrement…',o:['dérivables partout','constantes par morceaux','continues et nulle part dérivables','à variation bornée'],a:2,d:'Probabilités',e:'Continues, nulle part dérivables (Paley–Wiener–Zygmund), à variation quadratique égale à t.'}]}];
+
+const P=[
+{c:['Quatre opérations, tables, calcul mental','Fractions simples et nombres décimaux','Proportionnalité et pourcentages','Périmètres, aires, unités de mesure','Lecture de tableaux et graphiques'],r:[['Lumni — mathématiques primaire','https://www.lumni.fr/primaire'],['Khan Academy en français','https://fr.khanacademy.org/math'],['Mathenpoche (Sésamath)','https://mathenpoche.sesamath.net/']]},
+{c:['Nombres relatifs, puissances, racines carrées','Calcul littéral, identités remarquables','Équations et inéquations du premier degré','Pythagore, Thalès, trigonométrie du triangle rectangle','Fonctions linéaires et affines','Statistiques et premières probabilités'],r:[['Manuels Sésamath collège (gratuits)','https://manuel.sesamath.net/'],['Yvan Monka — maths-et-tiques','https://www.maths-et-tiques.fr/'],['Khan Academy en français','https://fr.khanacademy.org/math']]},
+{c:['Second degré, fonctions de référence','Dérivation, étude de fonctions, convexité','Exponentielle et logarithme','Suites et récurrence, limites','Intégration','Nombres complexes, géométrie dans l’espace','Probabilités conditionnelles, loi binomiale'],r:[['Yvan Monka — cours et vidéos lycée','https://www.maths-et-tiques.fr/'],['Manuels Sésamath lycée','https://manuel.sesamath.net/'],['Khan Academy en français','https://fr.khanacademy.org/math']]},
+{c:['Logique, ensembles, raisonnements','Analyse réelle : suites, séries, continuité, Taylor','Algèbre linéaire : espaces vectoriels, matrices, réduction','Séries entières, intégrales généralisées','Équations différentielles','Groupes, anneaux, arithmétique','Topologie des espaces métriques, calcul différentiel','Probabilités discrètes et à densité'],r:[['Exo7 — cours, vidéos et exercices corrigés','https://exo7.emath.fr/'],['Bibmath','https://www.bibmath.net/'],['MIT 18.06, algèbre linéaire (G. Strang)','https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/']]},
+{c:['Mesure et intégration de Lebesgue','Analyse fonctionnelle : Banach, Hilbert, dualité','Analyse complexe, résidus','Probabilités : convergences, martingales, théorèmes limites','Algèbre : corps, théorie de Galois, représentations','Topologie algébrique ou géométrie différentielle (introduction)','Distributions et EDP (introduction)'],r:[['J.-F. Le Gall, Intégration, probabilités et processus aléatoires (PDF sur sa page)','https://www.imo.universite-paris-saclay.fr/~jean-francois.le-gall/'],['H. Brezis, Analyse fonctionnelle (livre)','https://link.springer.com/book/10.1007/978-0-387-70914-7'],['D. Perrin, Cours d’algèbre (livre)','https://www.imo.universite-paris-saclay.fr/~daniel.perrin/']]},
+{c:['Choisir une spécialité et un directeur de recherche','Lire les ouvrages de référence du domaine','Lire des articles récents (arXiv) et les reproduire','Suivre un séminaire, exposer un article','Poser et attaquer un problème ouvert modeste'],r:[['A. Hatcher, Algebraic Topology (gratuit en ligne)','https://pi.math.cornell.edu/~hatcher/AT/ATpage.html'],['L. C. Evans, Partial Differential Equations (livre)','https://bookstore.ams.org/gsm-19-r'],['arXiv — mathématiques','https://arxiv.org/archive/math']]}];
+
+let S={ph:'intro',lv:0,qi:0,ans:{},pick:null,from:0};
+const $=i=>document.getElementById(i);
+const score=l=>(S.ans[l]||[]).filter((x,i)=>x===L[l].q[i].a).length;
+const done=l=>(S.ans[l]||[]).length===5;
+const passed=l=>done(l)&&score(l)>=4;
+function acquired(){let a=-1;for(let l=0;l<6;l++){if(passed(l))a=l;else if(done(l)||l>=S.from)break}return a}
+function target(){if(S.ph!=='result')return -1;for(let l=S.from;l<6;l++)if(!passed(l))return l;return 6}
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+
+function stairs(){
+$('stairs').innerHTML=L.map((x,l)=>{
+const c=passed(l)?'pass':done(l)?'fail':'';const now=S.ph==='quiz'&&S.lv===l?' now':'';
+const k=done(l)?score(l)+'/5':'';
+return `<button class="st ${c}${now}" data-l="${l}" style="margin-left:${l*7}%" aria-label="${x.n}"><b>${x.n}</b><span>${x.s}</span><i>${k}</i></button>`}).join('');
+}
+
+function intro(){
+$('card').innerHTML=`<div class="meta"><span>Test de positionnement</span><span>30 questions maximum · environ 20 minutes</span></div>
+<h3 style="font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin-bottom:12px">Trouvez votre niveau, puis reprenez exactement là où ça coince.</h3>
+<p>Répondez sans calculatrice ni recherche. Si vous ne savez pas, dites-le : un hasard chanceux fausserait le diagnostic.</p>
+<p>Chaque réponse est corrigée et expliquée tout de suite. Le test s’arrête au premier palier non validé ; vous pourrez tenter le suivant quand même.</p>
+<div style="margin-top:8px"><label for="from">Commencer au palier</label>
+<select id="from">${L.map((x,l)=>`<option value="${l}"${l===S.from?' selected':''}>${x.n} (${x.s})</option>`).join('')}</select></div>
+<div class="row"><button class="btn" id="go">Commencer le test</button></div>`;
+}
+
+function quiz(){
+const lv=L[S.lv],q=lv.q[S.qi],p=S.pick,ans=p!==null;
+const pct=((S.qi+(ans?1:0))/5)*100;
+$('card').innerHTML=`<div class="meta"><span><strong>${lv.n}</strong> · ${lv.s}</span><span>Question ${S.qi+1} sur 5 · ${q.d}</span></div>
+<div class="prog"><div style="width:${pct}%"></div></div>
+<div class="q">${q.t}</div>
+<div class="opts">${q.o.map((o,i)=>{let c='';if(ans){if(i===q.a)c='good';else if(i===p)c='bad'}
+return `<button class="opt ${c}" data-i="${i}"${ans?' disabled':''}><em>${'ABCD'[i]}</em><span class="m">${o}</span></button>`}).join('')}</div>
+${ans?`<div class="fb ${p===q.a?'ok':''}"><strong>${p===q.a?'Exact.':p===-1?'Réponse : '+q.o[q.a]+'.':'Non : la réponse est '+q.o[q.a]+'.'}</strong> ${q.e}</div>`:''}
+<div class="row">${ans?`<button class="btn" id="next">${S.qi<4?'Question suivante':'Voir le bilan du palier'}</button>`:`<button class="ghost" id="dk">Je ne sais pas</button>`}
+<button class="ghost" id="stop" style="margin-left:auto">Arrêter et voir le bilan</button></div>`;
+}
+
+function result(){
+const a=acquired(),t=target(),lastDone=[...Array(6).keys()].filter(done).pop();
+const dom={};for(let l=0;l<6;l++)(S.ans[l]||[]).forEach((x,i)=>{const d=L[l].q[i].d;dom[d]=dom[d]||[0,0];dom[d][1]++;if(x===L[l].q[i].a)dom[d][0]++});
+const canNext=lastDone!==undefined&&lastDone<5&&!done(lastDone+1);
+const v=t===6?'Tous les paliers sont validés : <span>niveau doctorat</span>.':a<0?`Point de départ : <span>${L[t].n}</span>.`:`Niveau acquis : ${L[a].n}. Reprenez au palier <span>${L[t].n}</span>.`;
+$('card').innerHTML=`<div class="meta"><span>Votre bilan</span><span>${Object.values(S.ans).flat().length} questions répondues</span></div>
+<div class="verdict">${v}</div>
+${t<6?`<p>Programme estimé pour ce palier : ${L[t].h}. Le détail des chapitres et des ressources est juste en dessous.</p>`:'<p>Il reste à choisir une spécialité et à lire la recherche : voir le dernier palier du parcours.</p>'}
+<h3 style="margin-top:8px">Par palier</h3>
+<div class="bars">${L.map((x,l)=>done(l)?`<div class="bar"><span>${x.n}</span><div class="t"><div class="${score(l)<4?'low':''}" style="width:${score(l)*20}%"></div></div><b>${score(l)}/5</b></div>`:'').join('')}</div>
+<h3 style="margin-top:10px">Par domaine</h3>
+<div class="bars">${Object.entries(dom).map(([d,[g,n]])=>`<div class="bar"><span>${d}</span><div class="t"><div class="${g/n<.6?'low':''}" style="width:${g/n*100}%"></div></div><b>${g}/${n}</b></div>`).join('')}</div>
+<div class="row">${canNext?`<button class="btn" id="more">Tenter ${L[lastDone+1].n} quand même</button>`:''}<button class="ghost" id="plango">Voir mon parcours</button><button class="ghost" id="redo">Recommencer</button></div>`;
+}
+
+function plan(){
+const t=target();
+$('nav').innerHTML=L.map((x,l)=>`<a href="#niveau-${l}" class="${l===t?'tgt':''}">${x.n}</a>`).join('');
+$('plan').innerHTML=L.map((x,l)=>{const c=l===t?'tgt':t>=0&&l<t&&passed(l)?'done':'';
+return `<article class="lv ${c}" id="niveau-${l}"><div><div class="num">${x.n}</div><div class="small" style="margin-top:6px">${x.s} · ${x.h}</div>${l===t?'<span class="tag">Votre point de départ</span>':passed(l)?'<span class="tag">Validé au test</span>':''}</div>
+<div><h3>Chapitres essentiels</h3><ul>${P[l].c.map(c=>`<li>${c}</li>`).join('')}</ul></div>
+<div><h3>Ressources</h3><ul>${P[l].r.map(([n,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a></li>`).join('')}</ul></div></article>`}).join('');
+if(t>=0&&t<6){$('ptitle').textContent='Votre parcours, à partir du palier '+L[t].n;$('pintro').textContent='Les paliers validés sont grisés ; travaillez dans l’ordre à partir du palier rouge, et repassez le test à la fin de chacun.'}
+else{$('ptitle').textContent='Le parcours complet, palier par palier'}
+}
+
+function render(){stairs();S.ph==='intro'?intro():S.ph==='quiz'?quiz():result();plan();save()}
+
+function answer(i){S.pick=i;(S.ans[S.lv]=S.ans[S.lv]||[])[S.qi]=i;render()}
+function next(){
+S.pick=null;
+if(S.qi<4){S.qi++;render();return}
+if(passed(S.lv)&&S.lv<5){S.lv++;S.qi=0;S.ans[S.lv]=[];render();return}
+S.ph='result';render();
+}
+
+$('card').addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;
+if(b.id==='go'){S={ph:'quiz',lv:+$('from').value,qi:0,ans:{},pick:null,from:+$('from').value};render();$('card').querySelector('.opt')?.focus()}
+else if(b.classList.contains('opt'))answer(+b.dataset.i);
+else if(b.id==='dk')answer(-1);
+else if(b.id==='next'){next();$('card').querySelector('.opt,.btn')?.focus()}
+else if(b.id==='stop'){if(!done(S.lv))delete S.ans[S.lv];S.pick=null;S.ph='result';render()}
+else if(b.id==='more'){const l=[...Array(6).keys()].filter(done).pop()+1;S.ph='quiz';S.lv=l;S.qi=0;S.ans[l]=[];S.pick=null;render()}
+else if(b.id==='plango'){$('parcours').scrollIntoView({behavior:'smooth'})}
+else if(b.id==='redo'){S={ph:'intro',lv:0,qi:0,ans:{},pick:null,from:0};render()}
+});
+$('card').addEventListener('change',e=>{if(e.target.id==='from')S.from=+e.target.value});
+$('stairs').addEventListener('click',e=>{const b=e.target.closest('.st');if(b)$('niveau-'+b.dataset.l).scrollIntoView({behavior:'smooth'})});
+document.addEventListener('keydown',e=>{if(S.ph!=='quiz'||e.target.tagName==='SELECT')return;const k='abcd'.indexOf(e.key.toLowerCase());if(S.pick===null&&k>=0&&k<L[S.lv].q[S.qi].o.length)answer(k);else if(S.pick!==null&&e.key==='Enter'&&document.activeElement?.id!=='next'){next()}});
+
+const start=d=>{if(d&&d.ph)S=d;render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
